@@ -12,22 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "8015a26ee62aac44c0b4ec3df37d48177fd6e26243fcd234d1483152702e810c",
-      "source": {
-        "revision": "395a96a9e4e7f7a81290243be3bbf47d9abbea26",
-        "path": "README.md",
-        "sha256": "a36667bb5a7c83505b235006de9093fc65738a03d328d4cf9aa205cdfc9f78e5",
-        "authors": [
-          "Feng Qi",
-          "Wen-Hui Li",
-          "Shu-Bin Yu",
-          "Xin-Yu Du",
-          "Bai-Ni Guo"
-        ],
-        "locator": "ArXiv version 1, page 8, Section 6.1, First open problem. The density is given on page 4 in the proof of Theorem 4.1.",
-        "prior_credit": "Qi, Li, Yu, Du, and Guo ask for the measure in Section 6.1. Their proof of Theorem 4.1 gives its density, and their Theorem 3.1 yields its nonnegativity throughout the stated parameter range."
-      },
       "reading": {
         "en": {
           "statement": "Show that the following explicit density gives the nonnegative measure requested in Section 6.1.\n$$\nD(s)=s\\left[\n  \\sum_{i=1}^m\\frac{1}{e^{s/\\alpha_i}-1}\n +\\sum_{j=1}^n\\frac{1}{e^{s/\\beta_j}-1}\n -\\rho\\sum_{i=1}^m\\sum_{j=1}^n\\frac{1}{e^{s/\\lambda_{ij}}-1}\n\\right],\\qquad s>0.\n$$\nProve $D(s)\\ge 0$ for every $s>0$. For each Borel set $A\\subseteq\\mathbb{R}$, put $\\sigma(A)=\\int_{A\\cap(0,\\infty)}D(s)\\,ds$. Thus $\\sigma((-\\infty,0])=0$. Prove that for every $t>0$ the following integral converges and the equality holds.\n$$\n(\\log f)''(t)=\\int_{(0,\\infty)}e^{-ts}\\,d\\sigma(s).\n$$",
@@ -39,7 +23,47 @@
           "title": "伽马函数比值对数二阶导数的显式拉普拉斯测度",
           "value": "形式化明确给出测度密度与正半轴上的集中范围，并验证每个允许的矩阵和指数对应的拉普拉斯积分恒等式与收敛性。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The smallest matrix sizes and exponent two are included. The measure gives zero mass to the origin and all negative points. The transform is asserted at every strictly positive argument.",
+        "correspondence": {
+          "conclusion": "The proposed density is nonnegative, defines the measure on the positive half-line, and gives the convergent Laplace transform equal to the second logarithmic derivative.",
+          "correspondence": "The frozen manuscript and target use the same ratio, real exponent, density, domain and integral. Restricting Lebesgue measure before weighting it gives the exact Borel measure described in the manuscript.",
+          "definitions": "The quotient is the Gamma ratio in Theorem Four point One. The target uses the density displayed in that theorem’s proof.",
+          "hypotheses": "The matrix is rectangular with positive finite dimensions and strictly positive real entries. The totals are the row and column sums. The real exponent is at most two.",
+          "reviewer": "site-review-Ep2VFAeGGj1D9-gWgFCo2JyjauSO08y89tFKpdXCvzw",
+          "scope": "The first open question is the scope of this target. The subsequent Bernstein representation and sharpness questions have independent coordinates in the same paper.",
+          "source_statement": "Page eight, Section Six point One asks for a closed expression of the representing measure and a convergent Laplace identity at all positive arguments."
+        },
+        "dependencies": "The paper derives the integral by applying the trigamma integral and changing variables. Its row and column inequality yields nonnegativity, and the terms are bounded near zero and decay exponentially at infinity after multiplication by the integration variable.",
+        "domains": "The row and column indices are finite. The parameters, density and transform arguments are real. The asserted density and Laplace transform use strictly positive arguments.",
+        "evidence": {
+          "audit_sha256": "fea97a068aa5c2dbcec8d3252d3e3ab819d5730cbfad712243ede72cccd388e8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "28c3a30ebc1963e0b9fffd39fc74907ca0a11789a1c153a9ffca6d472c557b21"
+        },
+        "nonvacuity": "The assumptions allow a one by one matrix with entry one and exponent zero, for which both Gamma factors are positive and the density is positive on the full integration domain.",
+        "preparer": "site-publication-395a96a9e4e7f7a81290243be3bbf47d9abbea26",
+        "reviewer": "site-review-Ep2VFAeGGj1D9-gWgFCo2JyjauSO08y89tFKpdXCvzw",
+        "source_sha256": "a36667bb5a7c83505b235006de9093fc65738a03d328d4cf9aa205cdfc9f78e5",
+        "target_digest": "8015a26ee62aac44c0b4ec3df37d48177fd6e26243fcd234d1483152702e810c"
+      },
+      "source": {
+        "authors": [
+          "Feng Qi",
+          "Wen-Hui Li",
+          "Shu-Bin Yu",
+          "Xin-Yu Du",
+          "Bai-Ni Guo"
+        ],
+        "locator": "ArXiv version 1, page 8, Section 6.1, First open problem. The density is given on page 4 in the proof of Theorem 4.1.",
+        "path": "README.md",
+        "prior_credit": "Qi, Li, Yu, Du, and Guo ask for the measure in Section 6.1. Their proof of Theorem 4.1 gives its density, and their Theorem 3.1 yields its nonnegativity throughout the stated parameter range.",
+        "revision": "395a96a9e4e7f7a81290243be3bbf47d9abbea26",
+        "sha256": "a36667bb5a7c83505b235006de9093fc65738a03d328d4cf9aa205cdfc9f78e5"
+      },
+      "state": "ready",
+      "target_digest": "8015a26ee62aac44c0b4ec3df37d48177fd6e26243fcd234d1483152702e810c"
     }
   }
 }
