@@ -1,0 +1,115 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $m,n$ be positive integers, let $\\lambda=(\\lambda_{ij})_{1\\le i\\le m,\\ 1\\le j\\le n}$ have strictly positive real entries, and let $\\rho\\in\\mathbb{R}$ satisfy $\\rho\\le 2$.",
+      "id": "parameters",
+      "lean_fragment": "∀ (m n : ℕ) (lam : Fin m → Fin n → ℝ)\n    (α : Fin m → ℝ) (β : Fin n → ℝ) (ρ : ℝ),\n  0 < m →\n  0 < n →\n  (∀ i j, 0 < lam i j) →\n  (∀ i, α i = Finset.sum Finset.univ (fun j => lam i j)) →\n  (∀ j, β j = Finset.sum Finset.univ (fun i => lam i j)) →\n  ρ ≤ 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $\\alpha_i=\\sum_{j=1}^n\\lambda_{ij}$ and $\\beta_j=\\sum_{i=1}^m\\lambda_{ij}$.",
+      "id": "row-column-sums",
+      "lean_fragment": "  (∀ i, α i = Finset.sum Finset.univ (fun j => lam i j)) →\n  (∀ j, β j = Finset.sum Finset.univ (fun i => lam i j)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $t>0$ set\n$$\nf(t)=\\frac{\\displaystyle\\prod_{i=1}^m\\Gamma(1+\\alpha_i t)\\,\\prod_{j=1}^n\\Gamma(1+\\beta_j t)}\n{\\displaystyle\\left(\\prod_{i=1}^m\\prod_{j=1}^n\\Gamma(1+\\lambda_{ij}t)\\right)^\\rho}.\n$$",
+      "id": "gamma-ratio",
+      "lean_fragment": "  let f : ℝ → ℝ := fun t =>\n    (Finset.prod Finset.univ (fun i => Real.Gamma (1 + α i * t)) *\n      Finset.prod Finset.univ (fun j => Real.Gamma (1 + β j * t))) /\n      Real.rpow\n        (Finset.prod Finset.univ (fun i =>\n          Finset.prod Finset.univ (fun j => Real.Gamma (1 + lam i j * t)))) ρ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that the following explicit density gives the nonnegative measure requested in Section 6.1.\n$$\nD(s)=s\\left[\n  \\sum_{i=1}^m\\frac{1}{e^{s/\\alpha_i}-1}\n +\\sum_{j=1}^n\\frac{1}{e^{s/\\beta_j}-1}\n -\\rho\\sum_{i=1}^m\\sum_{j=1}^n\\frac{1}{e^{s/\\lambda_{ij}}-1}\n\\right],\\qquad s>0.\n$$",
+      "id": "explicit-density",
+      "lean_fragment": "  let D : ℝ → ℝ := fun s =>\n    s * (Finset.sum Finset.univ (fun i => 1 / (Real.exp (s / α i) - 1)) +\n      Finset.sum Finset.univ (fun j => 1 / (Real.exp (s / β j) - 1)) -\n      ρ * Finset.sum Finset.univ (fun i =>\n        Finset.sum Finset.univ (fun j => 1 / (Real.exp (s / lam i j) - 1))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove $D(s)\\ge 0$ for every $s>0$.",
+      "id": "density-nonnegative",
+      "lean_fragment": "  (∀ s : ℝ, 0 < s → 0 ≤ D s) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each Borel set $A\\subseteq\\mathbb{R}$, put $\\sigma(A)=\\int_{A\\cap(0,\\infty)}D(s)\\,ds$. Thus $\\sigma((-\\infty,0])=0$.",
+      "id": "measure-and-support",
+      "lean_fragment": "  let σ : MeasureTheory.Measure ℝ :=\n    ((MeasureTheory.volume : MeasureTheory.Measure ℝ).restrict (Set.Ioi (0 : ℝ))).withDensity\n      (fun s => ENNReal.ofReal (D s))\n  (∀ s : ℝ, 0 < s → 0 ≤ D s) ∧\n  σ (Set.Iic (0 : ℝ)) = 0 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every $t>0$ the following integral converges and the equality holds.\n$$\n(\\log f)''(t)=\\int_{(0,\\infty)}e^{-ts}\\,d\\sigma(s).\n$$",
+      "id": "all-positive-laplace-transform",
+      "lean_fragment": "  ∀ t : ℝ, 0 < t →\n    MeasureTheory.Integrable (fun s : ℝ => Real.exp (-(t * s))) σ ∧\n    iteratedDeriv 2 (fun x : ℝ => Real.log (f x)) t =\n      MeasureTheory.integral σ (fun s : ℝ => Real.exp (-(t * s)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-395a96a9e4e7f7a81290243be3bbf47d9abbea26",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement specifies the density with respect to Lebesgue measure on the positive half-line, requires zero mass on the nonpositive half-line, and states convergence and the Laplace identity at every positive argument.",
+      "credit": "Feng Qi, Wen-Hui Li, Shu-Bin Yu, Xin-Yu Du, and Bai-Ni Guo posed the first open question. Their proof of the gamma ratio theorem gives the density, and their row and column inequality establishes its nonnegativity.",
+      "motivation": "A concrete nonnegative measure gives an explicit Laplace representation for the second logarithmic derivative of the matrix gamma ratio and makes the convergence question precise.",
+      "statement": "Show that the following explicit density gives the nonnegative measure requested in Section 6.1.\n$$\nD(s)=s\\left[\n  \\sum_{i=1}^m\\frac{1}{e^{s/\\alpha_i}-1}\n +\\sum_{j=1}^n\\frac{1}{e^{s/\\beta_j}-1}\n -\\rho\\sum_{i=1}^m\\sum_{j=1}^n\\frac{1}{e^{s/\\lambda_{ij}}-1}\n\\right],\\qquad s>0.\n$$\nProve $D(s)\\ge 0$ for every $s>0$. For each Borel set $A\\subseteq\\mathbb{R}$, put $\\sigma(A)=\\int_{A\\cap(0,\\infty)}D(s)\\,ds$. Thus $\\sigma((-\\infty,0])=0$. Prove that for every $t>0$ the following integral converges and the equality holds.\n$$\n(\\log f)''(t)=\\int_{(0,\\infty)}e^{-ts}\\,d\\sigma(s).\n$$",
+      "title": "Explicit Laplace measure for the second derivative of the logarithm of a gamma ratio"
+    },
+    "zh": {
+      "contribution": "Lean 陈述指定正半轴上的勒贝格密度，要求测度在非正半轴上为零，并陈述拉普拉斯积分在每个正自变量处的收敛性及其与对数二阶导数的恒等关系。",
+      "credit": "Feng Qi、Wen-Hui Li、Shu-Bin Yu、Xin-Yu Du 和 Bai-Ni Guo 提出第一项开放问题。他们在伽马函数比值定理的证明中给出密度，并由行和与列和的不等式得到密度非负。",
+      "motivation": "明确给出非负测度，可以具体展示矩阵伽马函数比值的对数二阶导数如何由拉普拉斯积分表示，并明确所需的收敛性。",
+      "statement": "验证下列显式密度给出第 6.1 节所求的非负测度。\n$$\nD(s)=s\\left[\n  \\sum_{i=1}^m\\frac{1}{e^{s/\\alpha_i}-1}\n +\\sum_{j=1}^n\\frac{1}{e^{s/\\beta_j}-1}\n -\\rho\\sum_{i=1}^m\\sum_{j=1}^n\\frac{1}{e^{s/\\lambda_{ij}}-1}\n\\right],\\qquad s>0.\n$$\n证明对每个 $s>0$ 均有 $D(s)\\ge 0$。对任意 Borel 集 $A\\subseteq\\mathbb{R}$，令 $\\sigma(A)=\\int_{A\\cap(0,\\infty)}D(s)\\,ds$，从而 $\\sigma((-\\infty,0])=0$。证明对每个 $t>0$，下列积分均收敛且等式成立。\n$$\n(\\log f)''(t)=\\int_{(0,\\infty)}e^{-ts}\\,d\\sigma(s).\n$$",
+      "title": "伽马函数比值对数二阶导数的显式拉普拉斯测度"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-204452-C4E7-LaplaceMeasureForGammaRatioLogSecondDerivative",
+  "review_scope": {
+    "boundary_cases": "The smallest matrix sizes and exponent two are included. The measure gives zero mass to the origin and all negative points. The transform is asserted at every strictly positive argument.",
+    "correspondence": {
+      "conclusion": "The proposed density is nonnegative, defines the measure on the positive half-line, and gives the convergent Laplace transform equal to the second logarithmic derivative.",
+      "correspondence": "The frozen manuscript and target use the same ratio, real exponent, density, domain and integral. Restricting Lebesgue measure before weighting it gives the exact Borel measure described in the manuscript.",
+      "definitions": "The quotient is the Gamma ratio in Theorem Four point One. The target uses the density displayed in that theorem’s proof.",
+      "hypotheses": "The matrix is rectangular with positive finite dimensions and strictly positive real entries. The totals are the row and column sums. The real exponent is at most two.",
+      "reviewer": "site-review-Ep2VFAeGGj1D9-gWgFCo2JyjauSO08y89tFKpdXCvzw",
+      "scope": "The first open question is the scope of this target. The subsequent Bernstein representation and sharpness questions have independent coordinates in the same paper.",
+      "source_statement": "Page eight, Section Six point One asks for a closed expression of the representing measure and a convergent Laplace identity at all positive arguments."
+    },
+    "dependencies": "The paper derives the integral by applying the trigamma integral and changing variables. Its row and column inequality yields nonnegativity, and the terms are bounded near zero and decay exponentially at infinity after multiplication by the integration variable.",
+    "domains": "The row and column indices are finite. The parameters, density and transform arguments are real. The asserted density and Laplace transform use strictly positive arguments.",
+    "nonvacuity": "The assumptions allow a one by one matrix with entry one and exponent zero, for which both Gamma factors are positive and the density is positive on the full integration domain.",
+    "preparer": "site-publication-395a96a9e4e7f7a81290243be3bbf47d9abbea26",
+    "reviewer": "site-review-Ep2VFAeGGj1D9-gWgFCo2JyjauSO08y89tFKpdXCvzw",
+    "source_sha256": "a36667bb5a7c83505b235006de9093fc65738a03d328d4cf9aa205cdfc9f78e5",
+    "target_digest": "8015a26ee62aac44c0b4ec3df37d48177fd6e26243fcd234d1483152702e810c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Feng Qi",
+      "Wen-Hui Li",
+      "Shu-Bin Yu",
+      "Xin-Yu Du",
+      "Bai-Ni Guo"
+    ],
+    "locator": "ArXiv version 1, page 8, Section 6.1, First open problem. The density is given on page 4 in the proof of Theorem 4.1.",
+    "path": "README.md",
+    "prior_credit": "Qi, Li, Yu, Du, and Guo ask for the measure in Section 6.1. Their proof of Theorem 4.1 gives its density, and their Theorem 3.1 yields its nonnegativity throughout the stated parameter range.",
+    "revision": "395a96a9e4e7f7a81290243be3bbf47d9abbea26",
+    "sha256": "a36667bb5a7c83505b235006de9093fc65738a03d328d4cf9aa205cdfc9f78e5"
+  },
+  "source_digest": "a36667bb5a7c83505b235006de9093fc65738a03d328d4cf9aa205cdfc9f78e5",
+  "sources": {
+    "README.md": {
+      "sha256": "a36667bb5a7c83505b235006de9093fc65738a03d328d4cf9aa205cdfc9f78e5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ (m n : ℕ) (lam : Fin m → Fin n → ℝ)\n    (α : Fin m → ℝ) (β : Fin n → ℝ) (ρ : ℝ),\n  0 < m →\n  0 < n →\n  (∀ i j, 0 < lam i j) →\n  (∀ i, α i = Finset.sum Finset.univ (fun j => lam i j)) →\n  (∀ j, β j = Finset.sum Finset.univ (fun i => lam i j)) →\n  ρ ≤ 2 →\n  let f : ℝ → ℝ := fun t =>\n    (Finset.prod Finset.univ (fun i => Real.Gamma (1 + α i * t)) *\n      Finset.prod Finset.univ (fun j => Real.Gamma (1 + β j * t))) /\n      Real.rpow\n        (Finset.prod Finset.univ (fun i =>\n          Finset.prod Finset.univ (fun j => Real.Gamma (1 + lam i j * t)))) ρ\n  let D : ℝ → ℝ := fun s =>\n    s * (Finset.sum Finset.univ (fun i => 1 / (Real.exp (s / α i) - 1)) +\n      Finset.sum Finset.univ (fun j => 1 / (Real.exp (s / β j) - 1)) -\n      ρ * Finset.sum Finset.univ (fun i =>\n        Finset.sum Finset.univ (fun j => 1 / (Real.exp (s / lam i j) - 1))))\n  let σ : MeasureTheory.Measure ℝ :=\n    ((MeasureTheory.volume : MeasureTheory.Measure ℝ).restrict (Set.Ioi (0 : ℝ))).withDensity\n      (fun s => ENNReal.ofReal (D s))\n  (∀ s : ℝ, 0 < s → 0 ≤ D s) ∧\n  σ (Set.Iic (0 : ℝ)) = 0 ∧\n  ∀ t : ℝ, 0 < t →\n    MeasureTheory.Integrable (fun s : ℝ => Real.exp (-(t * s))) σ ∧\n    iteratedDeriv 2 (fun x : ℝ => Real.log (f x)) t =\n      MeasureTheory.integral σ (fun s : ℝ => Real.exp (-(t * s)))\n\n)\n",
+    "state": "preparing",
+    "target_digest": "8015a26ee62aac44c0b4ec3df37d48177fd6e26243fcd234d1483152702e810c"
+  },
+  "target_id": "proposition"
+}

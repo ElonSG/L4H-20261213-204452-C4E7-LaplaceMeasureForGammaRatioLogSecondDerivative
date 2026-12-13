@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The dimensions may equal one, and the endpoint exponent two and all smaller real exponents are included.",
+      "clause": "parameters",
+      "conclusion": "The initial implications impose these assumptions before any assertion about the measure or its transform.",
+      "definitions": "Finite row and column index types represent the two positive integer dimensions and index a real matrix.",
+      "dependencies": "The hypotheses come from Theorem 4.1 and the exponent range of the completely monotone second derivative in its first part.",
+      "hypotheses": "Both sizes are positive and every matrix entry is strictly positive. The exponent is real and at most two.",
+      "nonvacuity": "A one by one matrix with its entry equal to one, the resulting row and column sums, and exponent zero satisfies the hypotheses.",
+      "quantifiers": "The dimensions, matrix, row and column vectors, and real exponent are universally quantified in the target.",
+      "scope_and_credit": "The authors of the fixed 2019 preprint posed Section 6.1 and supplied the ingredients in their own proofs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A row or column of length one gives a sum over its sole entry, consistent with the source convention.",
+      "clause": "row-column-sums",
+      "conclusion": "The equality hypotheses fix the totals uniquely for each allowed matrix and are used in both the quotient and the density.",
+      "definitions": "The row sum fixes the row and sums over columns. The column sum fixes the column and sums over rows.",
+      "dependencies": "The definitions are those preceding equation (4.1) and coincide with the totals used in equation (3.1).",
+      "hypotheses": "Positive dimensions and positive entries make all prescribed row and column totals strictly positive.",
+      "nonvacuity": "For any allowed matrix the two functions given by these finite sums satisfy their respective equalities.",
+      "quantifiers": "The row equality applies to each row index, and the column equality applies to each column index.",
+      "scope_and_credit": "The authors of the fixed 2019 preprint posed Section 6.1 and supplied the ingredients in their own proofs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target evaluates on the open positive half-line, where the total Lean definition agrees locally with the stated function.",
+      "clause": "gamma-ratio",
+      "conclusion": "The function entering the logarithmic derivative is the quotient in equation (4.1) with each Gamma argument shifted by one.",
+      "definitions": "The numerator is the product of both Gamma groups, and the denominator applies the real power to the full product of Gamma factors for entries.",
+      "dependencies": "The ratio is from Theorem 4.1 and its logarithmic derivatives are computed on page four of the preprint.",
+      "hypotheses": "A positive argument and positive row sums, column sums, and entries make all Gamma arguments positive and the denominator nonzero.",
+      "nonvacuity": "Positive Gamma factors make the quotient positive on the required interval, so the real logarithm has its ordinary meaning there.",
+      "quantifiers": "Each admissible matrix and exponent defines a real function whose relevant evaluations are at positive arguments.",
+      "scope_and_credit": "The authors of the fixed 2019 preprint posed Section 6.1 and supplied the ingredients in their own proofs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value of the real expression at zero is immaterial because the construction uses the open positive half-line.",
+      "clause": "explicit-density",
+      "conclusion": "The three finite sums agree with the integrand coefficient in the last integral on page four.",
+      "definitions": "The function multiplies the row sum plus the column sum minus the weighted entry sum by the integration variable.",
+      "dependencies": "The change of variables in the proof of Theorem 4.1 places the same Laplace factor outside all three sums.",
+      "hypotheses": "Strict positivity of the variable and of the matrix values and totals ensures each exponential denominator is positive.",
+      "nonvacuity": "For a one by one matrix with exponent zero, the two positive reciprocal terms produce a strictly positive density.",
+      "quantifiers": "The explicit density applies to every admitted matrix and exponent, at each positive integration variable.",
+      "scope_and_credit": "Qi, Li, Yu, Du, and Guo wrote the density in the last integral of their proof of Theorem 4.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is allowed, including for the one by one case at exponent two.",
+      "clause": "density-nonnegative",
+      "conclusion": "The nonnegative real density survives conversion to a nonnegative extended real density on the integration set.",
+      "definitions": "The density is the stated real expression before applying the coercion to nonnegative extended reals.",
+      "dependencies": "The nonstrict inequality in Theorem 3.1 is the bound used in the proof of Theorem 4.1.",
+      "hypotheses": "Equation (3.1) bounds the row and column sums below by twice the positive entry sum, and the exponent is at most two.",
+      "nonvacuity": "For instance a positive one by one matrix at exponent zero gives a positive density on the full stated interval.",
+      "quantifiers": "The inequality is pointwise and universal over the positive integration variable for every allowed matrix and exponent.",
+      "scope_and_credit": "The nonnegativity argument uses Theorem 3.1 of the same five authors and covers the full source range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inclusion of the origin in the zero-mass assertion fixes the boundary convention and removes an atom at zero.",
+      "clause": "measure-and-support",
+      "conclusion": "The measure agrees with integration of the stated density over the positive portion of every Borel set and gives zero mass to the closed nonpositive half-line.",
+      "definitions": "Lebesgue measure restricted to the open positive half-line is weighted by the nonnegative extended real density.",
+      "dependencies": "The paper writes a nondecreasing representing measure on the positive half-line. The displayed integral density gives this absolutely continuous realization.",
+      "hypotheses": "The density is continuous on the positive half-line because the denominators are nonzero there, and its nonnegativity preserves the real density on this domain.",
+      "nonvacuity": "Restricting Lebesgue measure and weighting it defines a Borel measure even in the degenerate zero-density case.",
+      "quantifiers": "The density measure is evaluated on arbitrary real Borel sets and excludes all nonpositive points.",
+      "scope_and_credit": "The support convention formalizes the representing measure asked for in Section 6.1 of the five-author preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero mass outside the open positive half-line lets the full real measure integral encode the interval integral. The equality is asserted for positive transform arguments, including arbitrarily small ones.",
+      "clause": "all-positive-laplace-transform",
+      "conclusion": "The identity puts the second logarithmic derivative on the left and the real integral against the specified measure on the right.",
+      "definitions": "The exponential kernel uses the negative of the product of the two variables, and iterated derivative of order two is applied to the real logarithm of the ratio.",
+      "dependencies": "The last integral in the proof of Theorem 4.1 is the same pointwise identity after expressing its nonnegative density as a measure.",
+      "hypotheses": "The argument is positive and the matrix, row sums, column sums, and exponent satisfy all the preceding hypotheses.",
+      "nonvacuity": "The denominators yield bounded terms after multiplying by the integration variable near zero and exponential decay at infinity, so the integrability requirement has the intended absolute-convergence meaning.",
+      "quantifiers": "For every strictly positive argument the target requires both integrability and equality for the same explicit measure.",
+      "scope_and_credit": "The formalized direction verifies the explicit answer to Section 6.1, with the written argument credited to the paper authors.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "28c3a30ebc1963e0b9fffd39fc74907ca0a11789a1c153a9ffca6d472c557b21",
+  "repository": "lean4human/L4H-20261213-204452-C4E7-LaplaceMeasureForGammaRatioLogSecondDerivative",
+  "reviewer_operation": "site-review-Ep2VFAeGGj1D9-gWgFCo2JyjauSO08y89tFKpdXCvzw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review covers the explicit construction requested in Section Six point One and every condition and conclusion in the frozen manuscript. It accounts for both finite positive dimensions, entrywise positivity, the prescribed row and column sums, the full real exponent range, the Gamma ratio, the exact density, pointwise nonnegativity, the Borel measure and its boundary mass, and integrability and equality for every positive transform argument.",
+  "source_digest": "a36667bb5a7c83505b235006de9093fc65738a03d328d4cf9aa205cdfc9f78e5",
+  "target_id": "proposition"
+}
