@@ -9,5 +9,37 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-204452-C4E7-LaplaceMeasureForGammaRatioLogSecondDerivative",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "8015a26ee62aac44c0b4ec3df37d48177fd6e26243fcd234d1483152702e810c",
+      "source": {
+        "revision": "395a96a9e4e7f7a81290243be3bbf47d9abbea26",
+        "path": "README.md",
+        "sha256": "a36667bb5a7c83505b235006de9093fc65738a03d328d4cf9aa205cdfc9f78e5",
+        "authors": [
+          "Feng Qi",
+          "Wen-Hui Li",
+          "Shu-Bin Yu",
+          "Xin-Yu Du",
+          "Bai-Ni Guo"
+        ],
+        "locator": "ArXiv version 1, page 8, Section 6.1, First open problem. The density is given on page 4 in the proof of Theorem 4.1.",
+        "prior_credit": "Qi, Li, Yu, Du, and Guo ask for the measure in Section 6.1. Their proof of Theorem 4.1 gives its density, and their Theorem 3.1 yields its nonnegativity throughout the stated parameter range."
+      },
+      "reading": {
+        "en": {
+          "statement": "Show that the following explicit density gives the nonnegative measure requested in Section 6.1.\n$$\nD(s)=s\\left[\n  \\sum_{i=1}^m\\frac{1}{e^{s/\\alpha_i}-1}\n +\\sum_{j=1}^n\\frac{1}{e^{s/\\beta_j}-1}\n -\\rho\\sum_{i=1}^m\\sum_{j=1}^n\\frac{1}{e^{s/\\lambda_{ij}}-1}\n\\right],\\qquad s>0.\n$$\nProve $D(s)\\ge 0$ for every $s>0$. For each Borel set $A\\subseteq\\mathbb{R}$, put $\\sigma(A)=\\int_{A\\cap(0,\\infty)}D(s)\\,ds$. Thus $\\sigma((-\\infty,0])=0$. Prove that for every $t>0$ the following integral converges and the equality holds.\n$$\n(\\log f)''(t)=\\int_{(0,\\infty)}e^{-ts}\\,d\\sigma(s).\n$$",
+          "title": "Explicit Laplace measure for the second derivative of the logarithm of a gamma ratio",
+          "value": "The formal statement specifies the density, the positive half-line on which the measure is concentrated, and the convergent Laplace identity for every admissible matrix and exponent."
+        },
+        "zh": {
+          "statement": "验证下列显式密度给出第 6.1 节所求的非负测度。\n$$\nD(s)=s\\left[\n  \\sum_{i=1}^m\\frac{1}{e^{s/\\alpha_i}-1}\n +\\sum_{j=1}^n\\frac{1}{e^{s/\\beta_j}-1}\n -\\rho\\sum_{i=1}^m\\sum_{j=1}^n\\frac{1}{e^{s/\\lambda_{ij}}-1}\n\\right],\\qquad s>0.\n$$\n证明对每个 $s>0$ 均有 $D(s)\\ge 0$。对任意 Borel 集 $A\\subseteq\\mathbb{R}$，令 $\\sigma(A)=\\int_{A\\cap(0,\\infty)}D(s)\\,ds$，从而 $\\sigma((-\\infty,0])=0$。证明对每个 $t>0$，下列积分均收敛且等式成立。\n$$\n(\\log f)''(t)=\\int_{(0,\\infty)}e^{-ts}\\,d\\sigma(s).\n$$",
+          "title": "伽马函数比值对数二阶导数的显式拉普拉斯测度",
+          "value": "形式化明确给出测度密度与正半轴上的集中范围，并验证每个允许的矩阵和指数对应的拉普拉斯积分恒等式与收敛性。"
+        }
+      }
+    }
+  }
 }
